@@ -27,7 +27,15 @@ public class Projectile : MonoBehaviour
         }
         else if (target != null)
         {
-            transform.position += transform.forward * (shotSpeed * Time.deltaTime);
+            // Calcular la dirección hacia el objetivo
+            Vector3 direction = (target.position - transform.position).normalized;
+
+            // Mover el proyectil hacia el objetivo
+            transform.position += direction * (shotSpeed * Time.deltaTime);
+
+            // Rotar el proyectil hacia el objetivo
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 10f);
         }
     }
 

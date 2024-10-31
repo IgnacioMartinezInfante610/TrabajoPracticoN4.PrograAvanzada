@@ -82,11 +82,19 @@ public class TurretAI : MonoBehaviour
     {
         Transform shootPoint = shootLeft ? muzzleMain : muzzleSub;
         shootLeft = !shootLeft;
+
         GameObject bullet = ObjectPool.Instance.GetPooledObject(bulletType);
         bullet.transform.position = shootPoint.position;
         bullet.transform.rotation = Quaternion.LookRotation(currentTarget.transform.position - shootPoint.position);
-        bullet.SetActive(true);
 
+        // Asignar el objetivo del proyectil
+        Projectile projectile = bullet.GetComponent<Projectile>();
+        if (projectile != null)
+        {
+            projectile.Target = currentTarget.transform; // Asignar el transform del jugador
+        }
+
+        bullet.SetActive(true);
         Instantiate(muzzleEffect, shootPoint.position, shootPoint.rotation);
     }
 }
