@@ -766,7 +766,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 381a93ae1db87d54eb49f43cc18d6536, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  factoryObject: {fileID: 2010300979}
+  arbustoFactory: {fileID: 2010300981}
+  rocaFactory: {fileID: 2010300980}
+  arbolFactory: {fileID: 2010300982}
 --- !u!4 &76677809
 Transform:
   m_ObjectHideFlags: 0

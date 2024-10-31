@@ -4,8 +4,8 @@ public class ArbolFactory : Factory
 {
     public GameObject arbolPrefab;
 
-    public override GameObject CreateObject(Vector3 position)
+    public override GameObject CreateObject()
     {
-        return Instantiate(arbolPrefab, position, Quaternion.identity);
+        return Instantiate(arbolPrefab);
     }
 }

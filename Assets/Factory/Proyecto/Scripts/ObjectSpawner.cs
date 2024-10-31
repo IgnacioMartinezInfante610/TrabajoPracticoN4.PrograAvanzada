@@ -1,31 +1,47 @@
 using UnityEngine;
+using System.Collections;
 
 public class ObjectSpawner : MonoBehaviour
 {
-    public GameObject factoryObject; // Referencia al objeto vacío "Factory"
-    private Factory arbustoFactory;
-    private Factory rocaFactory;
-    private Factory arbolFactory;
-
-    void Start()
-    {
-        arbustoFactory = factoryObject.GetComponent<ArbustoFactory>();
-        rocaFactory = factoryObject.GetComponent<RocaFactory>();
-        arbolFactory = factoryObject.GetComponent<ArbolFactory>();
-    }
+    public ArbustoFactory arbustoFactory;
+    public RocaFactory rocaFactory;
+    public ArbolFactory arbolFactory;
 
     public void SpawnArbusto()
     {
-        arbustoFactory.CreateObject(factoryObject.transform.position);
+        GameObject arbusto = arbustoFactory.CreateObject();
+        StartCoroutine(MoveAndDestroy(arbusto));
     }
 
     public void SpawnRoca()
     {
-        rocaFactory.CreateObject(factoryObject.transform.position);
+        GameObject roca = rocaFactory.CreateObject();
+        StartCoroutine(MoveAndDestroy(roca));
     }
 
     public void SpawnArbol()
     {
-        arbolFactory.CreateObject(factoryObject.transform.position);
+        GameObject arbol = arbolFactory.CreateObject();
+        StartCoroutine(MoveAndDestroy(arbol));
+    }
+
+    private IEnumerator MoveAndDestroy(GameObject obj)
+    {
+        float moveSpeed = 1f; // Velocidad de movimiento hacia abajo
+        float duration = 3f;  // Duración del movimiento
+        Vector3 initialPosition = obj.transform.position;
+
+        float timeElapsed = 0f;
+
+        // Mover hacia abajo durante la duración especificada
+        while (timeElapsed < duration)
+        {
+            obj.transform.position = initialPosition + Vector3.down * (moveSpeed * timeElapsed);
+            timeElapsed += Time.deltaTime;
+            yield return null; // Esperar el siguiente frame
+        }
+
+        // Destruir el objeto
+        Destroy(obj);
     }
 }
