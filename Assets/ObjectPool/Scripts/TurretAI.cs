@@ -87,11 +87,10 @@ public class TurretAI : MonoBehaviour
         bullet.transform.position = shootPoint.position;
         bullet.transform.rotation = Quaternion.LookRotation(currentTarget.transform.position - shootPoint.position);
 
-        // Asignar el objetivo del proyectil
         Projectile projectile = bullet.GetComponent<Projectile>();
         if (projectile != null)
         {
-            projectile.Target = currentTarget.transform; // Asignar el transform del jugador
+            projectile.Target = currentTarget.transform; 
         }
 
         bullet.SetActive(true);

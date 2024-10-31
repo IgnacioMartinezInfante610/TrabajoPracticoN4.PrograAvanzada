@@ -27,21 +27,19 @@ public class ObjectSpawner : MonoBehaviour
 
     private IEnumerator MoveAndDestroy(GameObject obj)
     {
-        float moveSpeed = 1f; // Velocidad de movimiento hacia abajo
-        float duration = 3f;  // Duración del movimiento
+        float moveSpeed = 1f; 
+        float duration = 3f;  
         Vector3 initialPosition = obj.transform.position;
 
         float timeElapsed = 0f;
 
-        // Mover hacia abajo durante la duración especificada
         while (timeElapsed < duration)
         {
             obj.transform.position = initialPosition + Vector3.down * (moveSpeed * timeElapsed);
             timeElapsed += Time.deltaTime;
-            yield return null; // Esperar el siguiente frame
+            yield return null; 
         }
 
-        // Destruir el objeto
         Destroy(obj);
     }
 }
