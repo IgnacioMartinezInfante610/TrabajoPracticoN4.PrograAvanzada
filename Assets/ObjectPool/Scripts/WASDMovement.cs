@@ -1,30 +1,25 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
-public class WASDMovement : MonoBehaviour {
+public class WASDMovement : MonoBehaviour
+{
+    [SerializeField] private float moveSpeed;
 
-	public float speed = 20f;
+    private void Update()
+    {
+        Movement(GetInputs());
+    }
 
-    void Update () {
-        Vector3 pos = transform.position;
+    private void Movement(Vector3 moveDir)
+    {
+        transform.position += moveSpeed * Time.deltaTime * moveDir;
+    }
 
-        if (Input.GetKey ("w")) {
-            pos.z += speed * Time.deltaTime;
-        }
+    private Vector3 GetInputs()
+    {
+        float xInput = Input.GetAxisRaw("Horizontal");
+        float zInput = Input.GetAxisRaw("Vertical");
 
-        if (Input.GetKey ("s")) {
-            pos.z -= speed * Time.deltaTime;
-        }
-
-        if (Input.GetKey ("d")) {
-            pos.x += speed * Time.deltaTime;
-        }
-
-        if (Input.GetKey ("a")) {
-            pos.x -= speed * Time.deltaTime;
-        }
-         
-         transform.position = pos;
+        Vector3 moveDirection = new Vector3(xInput, 0f, zInput).normalized;
+        return moveDirection;
     }
 }
